@@ -7,6 +7,7 @@ Supported platforms
 - Lever:      https://api.lever.co/v0/postings/{site}?mode=json
 - Ashby:      https://api.ashbyhq.com/posting-api/job-board/{job_board_name}
 - Workable:   https://www.workable.com/api/accounts/{subdomain}?details=true
+- Rippling:   https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs
 - Workday:    POST https://{tenant}.{wd_server}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
 
 Company boards are defined in data/companies.csv. Edit that file to add or
@@ -20,7 +21,7 @@ from pathlib import Path
 
 COMPANIES_CSV = Path(__file__).resolve().parent / "data" / "companies.csv"
 
-VALID_ATS = frozenset({"greenhouse", "lever", "ashby", "workable", "workday"})
+VALID_ATS = frozenset({"greenhouse", "lever", "ashby", "workable", "rippling", "workday"})
 VALID_CATEGORIES = frozenset({
     "Clinical AI",
     "EHR",
@@ -64,18 +65,20 @@ def load_boards() -> tuple[
     dict[str, str],
     dict[str, str],
     dict[str, str],
+    dict[str, str],
     dict[str, dict],
 ]:
     """
     Build ATS board dicts from data/companies.csv.
 
     Returns GREENHOUSE_BOARDS, LEVER_BOARDS, ASHBY_BOARDS, WORKABLE_BOARDS,
-    and WORKDAY_BOARDS in the shapes expected by job_scraper.py.
+    RIPPLING_BOARDS, and WORKDAY_BOARDS in the shapes expected by job_scraper.py.
     """
     greenhouse: dict[str, str] = {}
     lever: dict[str, str] = {}
     ashby: dict[str, str] = {}
     workable: dict[str, str] = {}
+    rippling: dict[str, str] = {}
     workday: dict[str, dict] = {}
 
     for row in load_companies():
@@ -96,6 +99,8 @@ def load_boards() -> tuple[
             ashby[slug] = name
         elif ats == "workable":
             workable[slug] = name
+        elif ats == "rippling":
+            rippling[slug] = name
         elif ats == "workday":
             workday[slug] = {
                 "name": name,
@@ -103,12 +108,17 @@ def load_boards() -> tuple[
                 "site": row.get("workday_site", "").strip(),
             }
 
-    return greenhouse, lever, ashby, workable, workday
+    return greenhouse, lever, ashby, workable, rippling, workday
 
 
-GREENHOUSE_BOARDS, LEVER_BOARDS, ASHBY_BOARDS, WORKABLE_BOARDS, WORKDAY_BOARDS = (
-    load_boards()
-)
+(
+    GREENHOUSE_BOARDS,
+    LEVER_BOARDS,
+    ASHBY_BOARDS,
+    WORKABLE_BOARDS,
+    RIPPLING_BOARDS,
+    WORKDAY_BOARDS,
+) = load_boards()
 
 # Job titles must contain at least one of these phrases (case-insensitive).
 TITLE_INCLUDES = [
@@ -167,3 +177,9 @@ ASHBY_API_BASE = "https://api.ashbyhq.com/posting-api/job-board"
 
 # Workable public account API base URL (public, read-only, no authentication).
 WORKABLE_API_BASE = "https://www.workable.com/api/accounts"
+
+# Rippling ATS public board API (list; public, read-only, no authentication).
+RIPPLING_API_BASE = "https://api.rippling.com/platform/api/ats/v1/board"
+
+# Rippling ATS public job detail API (public, read-only, no authentication).
+RIPPLING_JOB_API_BASE = "https://ats.rippling.com/api/v2/board"

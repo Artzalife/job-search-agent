@@ -19,6 +19,7 @@ from config import (
     COMPANIES_CSV,
     GREENHOUSE_API_BASE,
     LEVER_API_BASE,
+    RIPPLING_API_BASE,
     VALID_ATS,
     VALID_CATEGORIES,
     WORKABLE_API_BASE,
@@ -111,12 +112,13 @@ def check_migration_snapshot() -> list[str]:
         return []
 
     expected = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
-    greenhouse, lever, ashby, workable, workday = load_boards()
+    greenhouse, lever, ashby, workable, rippling, workday = load_boards()
     loaded = {
         "GREENHOUSE_BOARDS": greenhouse,
         "LEVER_BOARDS": lever,
         "ASHBY_BOARDS": ashby,
         "WORKABLE_BOARDS": workable,
+        "RIPPLING_BOARDS": rippling,
         "WORKDAY_BOARDS": workday,
     }
 
@@ -164,6 +166,12 @@ def probe_enabled_boards() -> list[str]:
                     if response.status != 200:
                         errors.append(f"{label}: HTTP {response.status}")
                 time.sleep(0.3)
+            elif ats == "rippling":
+                url = f"{RIPPLING_API_BASE}/{slug}/jobs"
+                req = urllib.request.Request(url, headers=HEADERS)
+                with urllib.request.urlopen(req, timeout=10) as response:
+                    if response.status != 200:
+                        errors.append(f"{label}: HTTP {response.status}")
             elif ats == "workday":
                 tenant = slug
                 wd_server = row.get("wd_server", "").strip()

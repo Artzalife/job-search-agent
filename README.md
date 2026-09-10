@@ -1,6 +1,6 @@
 # job-search-agent
 
-Automatically collects Product Design job postings from companies on [Greenhouse](https://www.greenhouse.io/), [Lever](https://www.lever.co/), [Ashby](https://www.ashbyhq.com/), [Workable](https://www.workable.com/), and [Workday](https://www.workday.com/).
+Automatically collects Product Design job postings from companies on [Greenhouse](https://www.greenhouse.io/), [Lever](https://www.lever.co/), [Ashby](https://www.ashbyhq.com/), [Workable](https://www.workable.com/), [Rippling](https://www.rippling.com/), and [Workday](https://www.workday.com/).
 
 Uses each platform's public Job Board API (JSON, no authentication) to fetch open roles from configured company boards, filter for relevant design titles, and save results to `jobs.csv`.
 
@@ -13,6 +13,7 @@ GET https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs
 GET https://api.lever.co/v0/postings/{site}?mode=json
 GET https://api.ashbyhq.com/posting-api/job-board/{job_board_name}
 GET https://www.workable.com/api/accounts/{subdomain}?details=true
+GET https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs
 POST https://{tenant}.{wd_server}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
 ```
 
@@ -54,7 +55,7 @@ Companies are managed in `data/companies.csv`. Each row is one ATS board to scra
 | `company_id` | yes | Stable ID for the company (e.g. `omada-health`) |
 | `category` | yes | Company category (see list below) |
 | `display_name` | yes | Name written to `jobs.csv` |
-| `ats` | yes | `greenhouse`, `lever`, `ashby`, `workable`, or `workday` |
+| `ats` | yes | `greenhouse`, `lever`, `ashby`, `workable`, `rippling`, or `workday` |
 | `slug` | yes | Board token from the careers URL |
 | `enabled` | yes | `yes` to scrape; `no` to skip without deleting |
 | `notes` | no | Short free-text note |

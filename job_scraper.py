@@ -3,7 +3,8 @@
 Multi-ATS job collector.
 
 Collects Product Design job postings from configured Greenhouse, Lever, Ashby,
-Workable, and Workday public job boards and writes matching results to jobs.csv.
+Workable, Rippling, and Workday public job boards and writes matching results
+to jobs.csv.
 
 Supported public APIs (no authentication required)
 ---------------------------------------------------
@@ -18,6 +19,10 @@ Ashby:
 
 Workable:
     GET https://www.workable.com/api/accounts/{subdomain}?details=true
+
+Rippling:
+    GET https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs
+    GET https://ats.rippling.com/api/v2/board/{slug}/jobs/{job_id}
 
 Workday:
     POST https://{tenant}.{wd_server}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
@@ -60,6 +65,9 @@ from config import (
     LOCATION_TYPES_INCLUDED,
     OUTPUT_CSV,
     PRESERVE_EXISTING_JOBS,
+    RIPPLING_API_BASE,
+    RIPPLING_BOARDS,
+    RIPPLING_JOB_API_BASE,
     TITLE_EXCLUDES,
     TITLE_INCLUDES,
     WORKABLE_API_BASE,
@@ -194,6 +202,10 @@ ASHBY_POSTING_RE = re.compile(
 )
 WORKABLE_POSTING_RE = re.compile(
     r"https?://apply\.workable\.com/j/(?P<shortcode>[A-Z0-9]+)",
+    re.I,
+)
+RIPPLING_POSTING_RE = re.compile(
+    r"https?://ats\.rippling\.com/(?P<board>[^/]+)/jobs/(?P<job_id>[0-9a-f-]{36})",
     re.I,
 )
 WORKDAY_POSTING_RE = re.compile(
@@ -430,6 +442,17 @@ def is_workable_posting_active(subdomain: str, shortcode: str) -> bool | None:
     return False
 
 
+def is_rippling_posting_active(board_slug: str, job_id: str) -> bool | None:
+    """Return True when a Rippling posting detail endpoint still responds."""
+    url = f"{RIPPLING_JOB_API_BASE}/{board_slug}/jobs/{job_id}"
+    status, payload = fetch_json_allow_404(url)
+    if status == 200 and isinstance(payload, dict):
+        return bool(payload.get("uuid") or payload.get("name"))
+    if status == 404:
+        return False
+    return None
+
+
 def is_workday_posting_active(tenant: str, wd_server: str, site: str, path: str) -> bool | None:
     """Return True when a Workday posting detail endpoint still responds."""
     detail_url = workday_job_detail_url(tenant, wd_server, site, path)
@@ -487,6 +510,10 @@ def is_posting_active(apply_url: str, company: str = "") -> bool | None:
                 return True
         return False
 
+    match = RIPPLING_POSTING_RE.search(apply_url)
+    if match:
+        return is_rippling_posting_active(match.group("board"), match.group("job_id"))
+
     match = WORKDAY_POSTING_RE.search(apply_url)
     if match:
         return is_workday_posting_active(
@@ -525,6 +552,20 @@ def fetch_workable_jobs(subdomain: str) -> list[dict]:
     url = f"{WORKABLE_API_BASE}/{subdomain}?details=true"
     payload = fetch_json(url)
     return payload.get("jobs", [])
+
+
+def fetch_rippling_jobs(board_slug: str) -> list[dict]:
+    """Fetch all published jobs for a Rippling ATS board."""
+    url = f"{RIPPLING_API_BASE}/{board_slug}/jobs"
+    payload = fetch_json(url)
+    return payload if isinstance(payload, list) else []
+
+
+def fetch_rippling_job_detail(board_slug: str, job_id: str) -> dict:
+    """Fetch full posting details for a Rippling job listing."""
+    url = f"{RIPPLING_JOB_API_BASE}/{board_slug}/jobs/{job_id}"
+    payload = fetch_json(url)
+    return payload if isinstance(payload, dict) else {}
 
 
 def workday_jobs_url(tenant: str, wd_server: str, site: str) -> str:
@@ -651,6 +692,32 @@ def extract_workable_location(job: dict) -> str:
     return city or country
 
 
+def extract_rippling_location(job: dict) -> str:
+    """Pull a human-readable location string from a Rippling posting."""
+    work_location = job.get("workLocation")
+    if isinstance(work_location, dict):
+        label = (work_location.get("label") or work_location.get("id") or "").strip()
+        if label:
+            return label
+    elif isinstance(work_location, str) and work_location.strip():
+        return work_location.strip()
+
+    parts: list[str] = []
+    for entry in job.get("locations") or []:
+        name = (entry.get("name") or "").strip()
+        if name:
+            parts.append(name)
+    if parts:
+        return "; ".join(parts)
+
+    detail_locations = job.get("workLocations") or []
+    if isinstance(detail_locations, list):
+        names = [loc.strip() for loc in detail_locations if isinstance(loc, str) and loc.strip()]
+        if names:
+            return "; ".join(names)
+    return ""
+
+
 def extract_workday_location(job_summary: dict, job_detail: dict | None = None) -> str:
     """Pull a human-readable location string from Workday list/detail payloads."""
     if job_detail:
@@ -666,6 +733,7 @@ def html_to_text(value: str) -> str:
     text = html.unescape(value)
     text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
     text = re.sub(r"</p>", "\n\n", text, flags=re.I)
+    text = re.sub(r"</h[1-6]>", "\n\n", text, flags=re.I)
     text = re.sub(r"</li>", "\n", text, flags=re.I)
     text = re.sub(r"<[^>]+>", "", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
@@ -702,6 +770,21 @@ def extract_workable_description(job: dict) -> str:
     """Extract plain-text description from a Workable posting."""
     description = job.get("description", "")
     return html_to_text(description) if description else ""
+
+
+def extract_rippling_description(job_detail: dict) -> str:
+    """Extract plain-text description from a Rippling job detail payload."""
+    description = job_detail.get("description")
+    if isinstance(description, dict):
+        parts: list[str] = []
+        for key in ("role", "company"):
+            value = description.get(key, "")
+            if value:
+                parts.append(html_to_text(value) if "<" in value else value.strip())
+        return "\n\n".join(part for part in parts if part)
+    if isinstance(description, str) and description.strip():
+        return html_to_text(description)
+    return ""
 
 
 def extract_workday_description(job_detail: dict) -> str:
@@ -817,6 +900,21 @@ def classify_workable_location(job: dict, location: str) -> str:
     if job.get("telecommuting"):
         if "hybrid" in location.casefold():
             return "Hybrid"
+        return "Remote"
+    return classify_location(location)
+
+
+def classify_rippling_location(job: dict, location: str) -> str:
+    """Classify a Rippling posting as Remote, Hybrid, or another location type."""
+    workplace_types = {
+        (entry.get("workplaceType") or "").strip().upper()
+        for entry in job.get("locations") or []
+        if isinstance(entry, dict)
+    }
+    workplace_types.discard("")
+    if "HYBRID" in workplace_types:
+        return "Hybrid"
+    if "REMOTE" in workplace_types:
         return "Remote"
     return classify_location(location)
 
@@ -1220,6 +1318,110 @@ def collect_workable_jobs(
     return stats
 
 
+def _process_rippling_board(
+    board_slug: str,
+    company_name: str,
+    today: str,
+) -> tuple[dict[str, int], dict[str, dict], set[str], str]:
+    """Fetch and filter jobs for a single Rippling board."""
+    stats = empty_stats()
+    board_jobs: dict[str, dict] = {}
+    board_live_urls: set[str] = set()
+
+    try:
+        jobs = fetch_rippling_jobs(board_slug)
+    except urllib.error.HTTPError as exc:
+        print(
+            f"Skipping {company_name} [Rippling/{board_slug}]: HTTP {exc.code}",
+            file=sys.stderr,
+        )
+        return stats, board_jobs, board_live_urls, ""
+    except urllib.error.URLError as exc:
+        print(
+            f"Skipping {company_name} [Rippling/{board_slug}]: {exc.reason}",
+            file=sys.stderr,
+        )
+        return stats, board_jobs, board_live_urls, ""
+
+    board_written = 0
+    for job in jobs:
+        title = (job.get("name") or "").strip()
+        job_id = (job.get("uuid") or job.get("id") or "").strip()
+        apply_url = (job.get("url") or "").strip()
+        if not apply_url and job_id:
+            apply_url = f"https://ats.rippling.com/{board_slug}/jobs/{job_id}"
+        if not title or not apply_url:
+            continue
+
+        board_live_urls.add(apply_url)
+        location = extract_rippling_location(job)
+        location_type = classify_rippling_location(job, location)
+        location = ensure_remote_location_label(location, location_type)
+        if not filter_job_posting(title, location, location_type, stats):
+            continue
+
+        description = ""
+        if job_id:
+            try:
+                detail = fetch_rippling_job_detail(board_slug, job_id)
+                description = extract_rippling_description(detail)
+            except urllib.error.HTTPError as exc:
+                print(
+                    f"Skipping {company_name} job '{title}' description: "
+                    f"detail HTTP {exc.code}",
+                    file=sys.stderr,
+                )
+            except urllib.error.URLError as exc:
+                print(
+                    f"Skipping {company_name} job '{title}' description: "
+                    f"detail {exc.reason}",
+                    file=sys.stderr,
+                )
+
+        board_jobs[apply_url] = make_job_row(
+            company_name,
+            title,
+            location,
+            location_type,
+            apply_url,
+            today,
+            description,
+        )
+        board_written += 1
+
+    line = (
+        f"[Rippling] {company_name}: {len(jobs)} open jobs, "
+        f"{board_written} written after title/location filters"
+    )
+    return stats, board_jobs, board_live_urls, line
+
+
+def collect_rippling_jobs(
+    today: str,
+    collected: dict[str, dict],
+    live_apply_urls: set[str],
+) -> dict[str, int]:
+    """Fetch, filter, and normalize jobs from configured Rippling boards."""
+    stats = empty_stats()
+    lock = threading.Lock()
+
+    with ThreadPoolExecutor() as executor:
+        futures = [
+            executor.submit(_process_rippling_board, board_slug, company_name, today)
+            for board_slug, company_name in RIPPLING_BOARDS.items()
+        ]
+        for future in as_completed(futures):
+            board_stats, board_jobs, board_urls, line = future.result()
+            with lock:
+                merge_stats(stats, board_stats)
+                collected.update(board_jobs)
+                live_apply_urls.update(board_urls)
+            if line:
+                print(line)
+
+    return stats
+
+
 def _process_workday_board(
     tenant: str,
     board: dict,
@@ -1349,6 +1551,8 @@ def collect_jobs() -> tuple[list[dict], dict[str, int], set[str]]:
     print()
     merge_stats(stats, collect_workable_jobs(today, collected, live_apply_urls))
     print()
+    merge_stats(stats, collect_rippling_jobs(today, collected, live_apply_urls))
+    print()
     merge_stats(stats, collect_workday_jobs(today, collected, live_apply_urls))
 
     return list(collected.values()), stats, live_apply_urls
@@ -1426,8 +1630,8 @@ def _save_jobs_additive(
             "Location Type": job["Location Type"],
             "Date Found": job["Date Found"],
             "Description File": "",
-            "description": job.get("description", ""),
         })
+        job_row["description"] = job.get("description", "")
 
         description_file, created = archive_job_description(
             job_row,
@@ -1502,8 +1706,8 @@ def _save_jobs_sync(
             "Location Type": job["Location Type"],
             "Date Found": merged.get("Date Found", job["Date Found"]),
             "Description File": merged.get("Description File", "").strip(),
-            "description": job.get("description", ""),
         })
+        job_row["description"] = job.get("description", "")
 
         needs_archive = not job_row["Description File"]
         if needs_archive:
@@ -1635,7 +1839,7 @@ def print_missing_descriptions_report(missing: list[dict]) -> None:
 def main() -> None:
     print(
         "Collecting Product Design jobs from Greenhouse, Lever, Ashby, "
-        "Workable, and Workday boards...\n"
+        "Workable, Rippling, and Workday boards...\n"
     )
     jobs, stats, live_apply_urls = collect_jobs()
     csv_path = Path(OUTPUT_CSV)

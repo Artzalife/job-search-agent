@@ -17,6 +17,7 @@ from config import (
     ASHBY_API_BASE,
     GREENHOUSE_API_BASE,
     LEVER_API_BASE,
+    RIPPLING_API_BASE,
     WORKABLE_API_BASE,
     load_companies,
 )
@@ -30,6 +31,7 @@ def configured_slugs() -> dict[str, set[str]]:
         "lever": set(),
         "ashby": set(),
         "workable": set(),
+        "rippling": set(),
         "workday": set(),
     }
     for row in load_companies():
@@ -97,6 +99,19 @@ def probe_workable(slug: str) -> tuple[bool, int, str]:
         return False, -1, slug
 
 
+def probe_rippling(slug: str) -> tuple[bool, int, str]:
+    url = f"{RIPPLING_API_BASE}/{slug}/jobs"
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=10) as response:
+            data = json.loads(response.read())
+        if isinstance(data, list):
+            return True, len(data), slug
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
+        pass
+    return False, 0, slug
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
@@ -128,6 +143,7 @@ def main() -> None:
     new_lever: list[tuple[str, str, int]] = []
     new_ashby: list[tuple[str, str, int]] = []
     new_workable: list[tuple[str, str, int]] = []
+    new_rippling: list[tuple[str, str, int]] = []
 
     for slug in args.slugs:
         if slug in seen:
@@ -156,10 +172,16 @@ def main() -> None:
                 new_workable.append((slug, name if name != slug else display_name, count))
             time.sleep(0.3)
 
+        if slug not in existing["rippling"]:
+            ok, count, _ = probe_rippling(slug)
+            if ok:
+                new_rippling.append((slug, display_name, count))
+
     new_gh.sort(key=lambda item: (-item[2], item[1]))
     new_lever.sort(key=lambda item: (-item[2], item[1]))
     new_ashby.sort(key=lambda item: (-item[2], item[1]))
     new_workable.sort(key=lambda item: (-item[2], item[1]))
+    new_rippling.sort(key=lambda item: (-item[2], item[1]))
 
     print("=== Suggested rows for data/companies.csv ===")
     print("# Copy the matching line(s) into the CSV, set category, then run validate_companies.py\n")
@@ -188,9 +210,15 @@ def main() -> None:
             f'{company_id},Healthcare Infrastructure,{name},workable,{slug},yes,# {count} jobs,,'
         )
 
+    for slug, name, count in new_rippling:
+        company_id = name.lower().replace(" ", "-")
+        print(
+            f'{company_id},Healthcare Infrastructure,{name},rippling,{slug},yes,# {count} jobs,,'
+        )
+
     print(
         f"\nTotals: GH={len(new_gh)} Lever={len(new_lever)} Ashby={len(new_ashby)} "
-        f"Workable={len(new_workable)}"
+        f"Workable={len(new_workable)} Rippling={len(new_rippling)}"
     )
 
 

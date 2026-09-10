@@ -38,7 +38,7 @@ The scraper does not apply to jobs, rank candidates, or make career recommendati
 
 ### ATS platforms
 
-The scraper supports five ATS platforms via their **public, unauthenticated JSON APIs**:
+The scraper supports six ATS platforms via their **public, unauthenticated JSON APIs**:
 
 | Platform   | API pattern |
 |-----------|-------------|
@@ -46,6 +46,7 @@ The scraper supports five ATS platforms via their **public, unauthenticated JSON
 | Lever      | `GET api.lever.co/v0/postings/{slug}?mode=json` |
 | Ashby      | `GET api.ashbyhq.com/posting-api/job-board/{slug}` |
 | Workable   | `GET www.workable.com/api/accounts/{slug}?details=true` |
+| Rippling   | `GET api.rippling.com/platform/api/ats/v1/board/{slug}/jobs` |
 | Workday    | `POST {tenant}.{wd_server}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` |
 
 There is **no public API to discover companies** on any platform. Coverage is limited to companies explicitly listed in the registry.
