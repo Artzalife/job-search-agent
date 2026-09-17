@@ -124,6 +124,13 @@ NORTH_AMERICA_REMOTE_REGIONS = frozenset({
     "united states / canada",
     "north america",
 })
+# Stripe Greenhouse uses country-only labels for remote-in-country roles
+# ("Canada", "US"). City labels such as Toronto or New York stay office/hybrid.
+STRIPE_COUNTRY_REMOTE_LABELS = frozenset({
+    "canada",
+    "us",
+    "usa",
+})
 MULTI_ARRANGEMENT_MARKERS = ("•", " / ", " or ", ";", " & ", " and ")
 INTERNATIONAL_MARKERS = (
     "ireland",
@@ -217,9 +224,17 @@ WORKDAY_POSTING_RE = re.compile(
 def title_matches(title: str) -> bool:
     """Return True if the title passes include and exclude filters."""
     normalized = title.casefold()
-    if any(excluded.casefold() in normalized for excluded in TITLE_EXCLUDES):
+    if any(_has_excluded_title_phrase(normalized, excluded) for excluded in TITLE_EXCLUDES):
         return False
     return any(included.casefold() in normalized for included in TITLE_INCLUDES)
+
+
+def _has_excluded_title_phrase(normalized: str, phrase: str) -> bool:
+    """Match exclude phrases on word boundaries so Intern does not hit Internal."""
+    return re.search(
+        rf"(?<![a-z0-9]){re.escape(phrase.casefold())}(?![a-z0-9])",
+        normalized,
+    ) is not None
 
 
 def classify_location(location: str) -> str:
@@ -875,6 +890,15 @@ def archive_job_description(
     return str(relative_path).replace("\\", "/"), True
 
 
+def classify_greenhouse_location(job: dict, location: str, company_name: str = "") -> str:
+    """Classify a Greenhouse posting, including Stripe country-level remote labels."""
+    if company_name.strip().casefold() == "stripe":
+        compact = re.sub(r"\s+", " ", location.strip().casefold())
+        if compact in STRIPE_COUNTRY_REMOTE_LABELS:
+            return "Remote"
+    return classify_location(location)
+
+
 def classify_lever_location(job: dict, location: str) -> str:
     """Classify a Lever posting as Remote, Hybrid, or another location type."""
     workplace_type = (job.get("workplaceType") or "").strip().casefold()
@@ -1023,7 +1047,7 @@ def _process_greenhouse_board(
 
         board_live_urls.add(apply_url)
         location = extract_greenhouse_location(job)
-        location_type = classify_location(location)
+        location_type = classify_greenhouse_location(job, location, company_name)
         if not filter_job_posting(title, location, location_type, stats):
             continue
 

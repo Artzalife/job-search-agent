@@ -500,3 +500,26 @@ CGM (CompuGroup Medical),EHR,No Workday board found via API probe,cgm/CGM
 Particle Health,Population Health,Greenhouse board API 404; careers page still embeds particlehealth,particlehealth
 Transcarent,Population Health,Greenhouse board API 404; empty Lever board,transcarent
 AccuraGen,General Tech,Workable public API 404; apply page shell only,accuragen
+monday.com,General Tech,Custom careers site; no supported public ATS board found,"monday, mondaycom, mondaydotcom"
+Coda,General Tech,Acquired by Grammarly; jobs.lever.co/Coda appears to be a different company,"coda, codaio"
+Slack,General Tech,Workday board lives on Salesforce tenant (wd12/Slack); adding it would occupy the salesforce Workday slug,salesforce/Slack
+Canva,General Tech,ATS not confirmed from public careers pages,canva
+Loom,General Tech,ATS not confirmed from public careers pages,"loom, loomhq"
+Grammarly,General Tech,Merged with Superhuman; ATS not confirmed from public careers pages,"grammarly, superhuman"
+Wrike,General Tech,Greenhouse mentioned by third parties but board slug not confirmed,wrike
+TriNetX,Population Health,No supported ATS found on public careers page,trinetx
+nference,Clinical AI,Empty Workable board; careers page has no supported ATS,nference
+COTA,Population Health,Workable slug cota is empty and too generic to verify as COTA Healthcare,"cota, cotahealthcare"
+OMNY Health,Population Health,No supported ATS on careers page; Workable omny is empty and name-ambiguous,"omny, omnyhealth"
+Verato,Healthcare Infrastructure,Careers page uses Paylocity (unsupported ATS),verato
+PurpleLab,Healthcare Analytics,Careers page uses Paylocity (unsupported ATS),purplelab
+Rhapsody,Healthcare Infrastructure,Careers page uses BambooHR (unsupported ATS),"rhapsody, lyniate"
+CareEvolution,Healthcare Infrastructure,No supported ATS found on public careers page,careevolution
+Syapse,Population Health,Careers page empty; no supported ATS found,syapse
+Mendel AI,Clinical AI,Careers page has no supported ATS board,"mendel, mendelai"
+Prognos Health,Population Health,Careers page not found; no supported ATS,"prognos, prognoshealth"
+Target RWE,Clinical Research,ATS not confirmed from public careers pages,"targetrwe, target-rwe"
+Norstella,Healthcare Analytics,Empty Workable board; no live supported ATS,norstella
+Panalgo,Healthcare Analytics,Empty Workable board; no live jobs,panalgo
+Human API,Healthcare Infrastructure,"Acquired by LexisNexis; jobs are on LexisNexis Workday, not a dedicated board",humanapi
+Flexpa,Healthcare Infrastructure,Custom apply API on flexpa.com/hiring; no supported public ATS board,flexpa
