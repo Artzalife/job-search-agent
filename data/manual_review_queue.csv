@@ -523,3 +523,65 @@ Norstella,Healthcare Analytics,Empty Workable board; no live supported ATS,norst
 Panalgo,Healthcare Analytics,Empty Workable board; no live jobs,panalgo
 Human API,Healthcare Infrastructure,"Acquired by LexisNexis; jobs are on LexisNexis Workday, not a dedicated board",humanapi
 Flexpa,Healthcare Infrastructure,Custom apply API on flexpa.com/hiring; no supported public ATS board,flexpa
+Planet DDS,EHR,Unsupported ATS (JazzHR applytojob / PrimePay Recruit); no supported public board,"planetdds, planet-dds"
+Pearl,Clinical AI,Custom careers portal (hellopearl.com); not Pearl Health. No supported ATS board found,"hellopearl, pearlai, pearldental"
+CareStack,EHR,Workable/carestack exists but currently empty; primary hiring appears elsewhere,"carestack, care-stack"
+Henry Schein One,EHR,Primary careers are JazzHR (henryscheinone.applytojob.com); Workable/henryscheinone currently empty,"henryscheinone, henry-schein-one"
+Open Dental,EHR,No supported ATS board found via API probe,"opendental, open-dental"
+Tab32,EHR,Careers page points to LinkedIn only; no supported ATS board found,"tab32, tab32inc"
+Adit,Provider Operations,No supported ATS board found via API probe,"adit, aditdental"
+Denti.AI,Clinical AI,No supported ATS board found via API probe,"dentiai, denti-ai, denti.ai"
+Diagnocat,Clinical AI,No supported ATS board found via API probe,diagnocat
+DentalMonitoring,Clinical AI,No supported ATS board found via API probe,"dentalmonitoring, dental-monitoring"
+RevenueWell,Provider Operations,Custom careers portal; no supported ATS board found,revenuewell
+3Shape,Medical Devices,Unsupported ATS (Teamtailor careers.3shape.com),3shape
+Dentsply Sirona,Medical Devices,Custom/Phenom careers portal (careers.dentsplysirona.com); no supported ATS board found,"dentsplysirona, dentsply"
+Digitail,Veterinary,Unsupported ATS (Factorial HR digitail.factorialhr.com),digitail
+Instinct,Veterinary,Unsupported ATS (JazzHR instinctscience.applytojob.com),"instinctscience, instinctvet, instinct"
+Vetspire,Veterinary,No supported ATS board found via API probe,vetspire
+Shepherd,Veterinary,No supported ATS board found via API probe,"shepherdvet, shepherd-vet, shepherdveterinary"
+DaySmart Vet,Veterinary,Custom careers portal; no supported ATS board found,"daysmart, daysmartvet, daysmartsoftware"
+Vetsource,Veterinary,No supported ATS board found via API probe,vetsource
+Antech,Veterinary,No supported ATS board found via API probe,"antech, antechdiagnostics"
+Dutch,Veterinary,No supported ATS board found; generic slugs skipped to avoid false positives,"dutch, dutchpet, dutch.com"
+AirVet,Veterinary,Workable/airvet exists but currently empty,airvet
+VitusVet,Veterinary,Workable/vitusvet exists but currently empty,vitusvet
+care.ai,Clinical AI,No supported ATS board found via API probe,"careai, care-ai, care.ai"
+Clipboard Health,Provider Operations,Custom careers portal; generic clipboard slug skipped,"clipboardhealth, clipboard-health, clipboard"
+ShiftMed,Provider Operations,No supported ATS board found via API probe,shiftmed
+CareRev,Provider Operations,No supported ATS board found via API probe,carerev
+Relias,Provider Operations,Workable/relias exists but currently empty; primary careers are custom,relias
+Syllable,Clinical AI,Workable/syllable is empty and name is ambiguous (healthcare vs generic AI),"syllable, syllablehealth"
+Brightree,EHR,"Confirmed Workday site Brightree_External_Careers on ResMed tenant resmed.wd3, but tenant slug resmed is already used by MatrixCare; scraper keys Workday boards by tenant slug only.",resmed/Brightree_External_Careers
+AxisCare,EHR,BambooHR careers (axiscare.bamboohr.com); unsupported ATS.,axiscare
+CareSmartz,EHR,"Custom careers page caresmartz360.com/current-opening; apply-via-form, no supported ATS board.","caresmartz, caresmartz360"
+Medalogix,EHR,Workable/medalogix exists and matches name but is empty. Merged with Forcura into Mosai; Mosai careers at mosai.com/careers have no supported ATS.,"medalogix, mosai, forcura"
+Forcura,EHR,Merged with Medalogix into Mosai (2025); no distinct supported ATS board.,"forcura, mosai, medalogix"
+Mosai,EHR,"Forcura + Medalogix rebrand; custom careers at mosai.com/careers, no supported ATS board.","mosai, forcura, medalogix"
+Alora,EHR,"Home health software; careers page uses email apply (css@alorahealth.com), no supported ATS.","alora, alorahealth"
+TherapySync,EHR,No supported ATS board found from public careers page.,therapysync
+HealthStream,Healthcare Infrastructure,Custom careers at healthstream.com/about/careers; no Greenhouse/Lever/Ashby/Workable/Rippling/Workday board found.,healthstream
+Healthicity,Healthcare Infrastructure,Custom careers at healthicity.com/careers; no supported ATS board.,healthicity
+MedTrainer,Healthcare Infrastructure,SmartRecruiters (jobs.smartrecruiters.com/MedTrainer); unsupported ATS.,medtrainer
+PolicyStat,Healthcare Infrastructure,"RLDatix product; jobs are on RLDatix Jobvite/custom portal, no distinct board.","policystat, rldatix"
+Verisys,Healthcare Infrastructure,No supported ATS board found from public careers page.,verisys
+MD-Staff,Healthcare Infrastructure,"Now a symplr product; jobs are on symplr iCIMS/custom careers, no distinct board.","mdstaff, md-staff, symplr"
+RLDatix,Healthcare Infrastructure,Jobvite + custom portal (careers.rldatix.com / jobs.jobvite.com/rldatix); unsupported ATS.,rldatix
+symplr,Healthcare Infrastructure,Re-check 2026-09: careers.symplr.com / iCIMS (careers-symplr.icims.com); still unsupported ATS.,symplr
+ComplyAssistant,Healthcare Infrastructure,No supported ATS board found from public careers page.,complyassistant
+CredentialStream,Healthcare Infrastructure,No supported ATS board found from public careers page.,credentialstream
+Relias,Healthcare Infrastructure,Re-check 2026-09: primary careers are SmartRecruiters/createyourowncareer (Relias_Learning). Workable/relias still exists but empty.,relias
+Edifecs,Payer Operations,"Acquired by Cotiviti (2025); jobs are on existing Cotiviti Workable board, no distinct Edifecs ATS.","edifecs, cotiviti"
+TriZetto,Payer Operations,"Cognizant TriZetto; jobs are on Cognizant corporate careers, no distinct supported ATS board.","trizetto, cognizant"
+Change Healthcare,Payer Operations,"Now Optum/UHG; careers are Radancy + Oracle Taleo (uhg.taleo.net), not a supported ATS. No confirmed Optum Workday tenant.","changehealthcare, optum, unitedhealthgroup"
+Optum,Payer Operations,UHG careers (careers.unitedhealthgroup.com) use Radancy/Taleo; no confirmed Workday tenant/site.,"optum, unitedhealthgroup, uhg"
+Plexis,Payer Operations,No supported ATS board found from public careers page.,"plexis, plexishealth"
+InterQual,Payer Operations,Change Healthcare / Optum product; no distinct board. Parent careers are Taleo.,"interqual, changehealthcare, optum"
+NaviHealth,Payer Operations,"Optum product; jobs on UHG Taleo/Radancy, no distinct supported ATS board.","navihealth, optum"
+Carelon,Payer Operations,Elevance Health care-services brand; not a distinct software ATS board. Skip as health-plan parent careers.,"carelon, elevance"
+Enclara Pharmacia,Pharmacy,"Dragonfly Health company; jobs posted on Dragonfly custom careers (dragonflyhealth.com/careers), unsupported ATS.","enclara, enclarapharmacia, dragonflyhealth"
+Dragonfly Health,Pharmacy,"Parent of Enclara and Delta Care Rx; custom careers at dragonflyhealth.com/careers, no supported ATS board.","dragonflyhealth, dragonfly, stateserv, deltacare"
+Hospice Tools,EHR,No supported ATS board found from public careers page.,"hospicetools, hospice-tools"
+Palladium,EHR,Hospice software; no supported ATS board found. Generic palladium slug skipped to avoid false positives.,"palladium, palladiumhospice"
+Delta Care Rx,Pharmacy,Merged into Dragonfly Health (with StateServ); jobs on Dragonfly custom careers.,"deltacarerx, deltacare, dragonflyhealth"
+CarePort,EHR,Re-check 2026-09: now WellSky; no distinct board. Jobs on existing WellSky Workday.,"careport, careporthealth, wellsky"
