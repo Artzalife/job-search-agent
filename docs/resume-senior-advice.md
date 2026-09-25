@@ -146,7 +146,7 @@ Do **not:** “Passionate product designer and mentor who thrives in collaborati
 
 ## Before → after bullets
 
-Rules: same facts as the PDF. No invented metrics. No “Senior” in a job title. No “owned the Admin Portal.” Split overloaded bullets into two tighter Senior-altitude lines.
+Rules: same facts as the PDF. No invented metrics. No “Senior” in a job title. No “owned the Admin Portal.” Split a bullet only when two different stories/subjects compete for attention; if the follow-on is context, a metric, or how of the same story, keep one bullet.
 
 Suggested ZoomInfo header:
 
@@ -162,45 +162,42 @@ UX/UI Designer II
 Before:  
 *Led UX design initiatives across ZoomInfo's Admin Portal, improving onboarding, privacy, permissions, and user management experiences for 40,000+ administrators.*
 
-After (split):  
-*Part of a 4-person design team on ZoomInfo’s Admin Portal — a large enterprise platform. Owned UX for onboarding, privacy, permissions, and user-management surfaces within that portal.*  
-*Designed those workflows for 40,000+ administrators: who can do what, to whom, and how access and identity recover when something fails — not a set of disconnected settings pages.*
+After (one story — team, surfaces, and 40k admins; do not split):  
+*Part of a 4-person design team on ZoomInfo’s Admin Portal — a large enterprise platform. Owned UX for onboarding, privacy, permissions, and user-management surfaces within that portal for 40,000+ administrators: who can do what, to whom, and how access and identity recover when something fails — not a set of disconnected settings pages.*
 
 Do **not** collapse this back to “Owned UX for ZoomInfo’s Admin Portal.”
 
-**2. Intent onboarding (product + tool + 19 scenarios + outcome in one line)**
+**2. Intent onboarding (same workstream — product, prototype method, and outcome)**
 
 Before:  
 *Designed an AI-powered Intent onboarding experience, using Claude Code to prototype and validate recommendation workflows across 19 scenarios, reducing setup from days to minutes.*
 
-After (split):  
-*Led UX for an AI-powered Intent onboarding workstream within the Admin Portal, reducing setup from days to minutes.*  
-*Prototyped and validated recommendation workflows across 19 scenarios (including with Claude Code) so Engineering could test edge cases before build.*
+After (one story — Claude Code and 19 scenarios are how, not a second subject):  
+*Led UX for an AI-powered Intent onboarding workstream within the Admin Portal — prototyped and validated recommendation workflows across 19 scenarios (including with Claude Code) so Engineering could test edge cases before build, reducing setup from days to minutes.*
 
 **3. User management / Salesforce**
 
 Before:  
 *Partnered with engineers to redesign user management workflows, including Salesforce synchronization states and error recovery experiences, helping admins onboard users 2× faster.*
 
-After (split):  
-*Partnered with Engineering to redesign user-management workflows within the Admin Portal, including Salesforce sync states and error recovery when provision/sync failed.*  
-*Shipped those workflows so administrators could onboard users 2× faster.*
+After (one story — Salesforce/error recovery and 2× are the same workflow):  
+*Partnered with Engineering to redesign user-management workflows within the Admin Portal, including Salesforce sync states and error recovery when provision/sync failed, so administrators could onboard users 2× faster.*
 
-**4. Research → roadmap + AI research ops (three jobs in one bullet)**
+**4. Research → roadmap + AI research ops (two subjects competing)**
 
 Before:  
 *Led research across Admins, AEs, and AMs through 20+ interviews, translating behavioral insights into product strategy, roadmap decisions, and AI-powered research workflows.*
 
-After (split):  
+After (split — research→roadmap vs research-ops tooling are different stories):  
 *Led research with Admins, AEs, and AMs (20+ interviews) and turned findings into product strategy and roadmap calls — what to build and what to defer, not only into screens.*  
 *Built AI-assisted research workflows so synthesis kept pace with the team.*
 
-**5. Mentoring + AI enablement + culture crew (three jobs in one buried line)**
+**5. Mentoring + AI enablement + culture crew (three subjects competing)**
 
 Before:  
 *Mentored two Junior Designers across product design and research projects, and co-led AI enablement workshops and trainings to help expand the team’s capabilities.*
 
-After (split — no invented counts; do not claim you led/founded either group):  
+After (split — competing subjects; no invented counts; do not claim you led/founded either group):  
 *Mentored two Junior Designers across product design and research.*  
 *On ZoomInfo’s AI design enablement team: gathered learning resources and led workshops so the design team could prototype and synthesize with AI.*  
 *On ZoomInfo’s company culture crew: brought a remote team together across global timezones.*
@@ -271,6 +268,7 @@ Keep “estimated.” Do not turn a 3-month contract into a platform-ownership s
 - Do not keyword-stuff **healthcare, payments, or Stripe**.
 - Do not leave the **portfolio password** on the PDF.
 - Do not invent metrics. Use 40,000+, 2×, days → minutes, 19 scenarios, 20+ interviews, two mentees, 70%, 40%, 15 hours, 45+ as they already appear on the PDF. Do not invent workshop attendance, culture scores, or enablement metrics.
+- Do not split a bullet just to shorten it. Split only when two subjects compete for attention.
 - Do not write **passionate / thrilled / enthusiastic / inspired / collaborative** as self-labels. People-work is mentoring, resources, workshops, remote timezone rituals — see [Enthusiasm (without fluff)](#enthusiasm-without-fluff).
 - Do not promote **culture crew** or **AI design enablement team** membership into a lead/founder/owner title.
 

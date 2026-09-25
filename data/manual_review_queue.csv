@@ -585,3 +585,21 @@ Hospice Tools,EHR,No supported ATS board found from public careers page.,"hospic
 Palladium,EHR,Hospice software; no supported ATS board found. Generic palladium slug skipped to avoid false positives.,"palladium, palladiumhospice"
 Delta Care Rx,Pharmacy,Merged into Dragonfly Health (with StateServ); jobs on Dragonfly custom careers.,"deltacarerx, deltacare, dragonflyhealth"
 CarePort,EHR,Re-check 2026-09: now WellSky; no distinct board. Jobs on existing WellSky Workday.,"careport, careporthealth, wellsky"
+SunFire,Payer Operations,Medicare quoting/enrollment platform; no supported ATS board found from public careers page.,"sunfire, sunfireinc, sunfiremedicare"
+Connecture,Payer Operations,Medicare quoting engine (ConnectureDRX); no supported ATS board found via API probe.,"connecture, connecturedrx"
+AgencyBloc,Payer Operations,"Health/senior agency CRM; custom careers at agencybloc.com, no supported ATS board.","agencybloc, agency-bloc"
+Super,Payer Operations,Tech-enabled Medicare advisory (joinsuper.com); no supported ATS board found via API probe.,"joinsuper, supermedicare, superinc"
+SelectQuote,Payer Operations,Insurance marketplace brokerage; no supported ATS/Workday board found via API probe.,selectquote
+HealthPlanOne,Payer Operations,Medicare brokerage; no supported ATS board found via API probe.,healthplanone
+Benefix,Payer Operations,Small-group quoting for brokers; careers page has no supported ATS board.,benefix
+PlanSource,Payer Operations,Benefits administration; no supported ATS/Workday board found via API probe.,plansource
+Nava Benefits,Payer Operations,Modern benefits brokerage; no supported ATS board found via API probe.,"navabenefits, nava"
+Stride Health,Payer Operations,ACA/individual health brokerage for contractors; no supported ATS board found via API probe.,"stridehealth, stride"
+BeneLynk,Payer Operations,"Medicaid/dual-eligible brokerage services; custom careers page, no supported ATS board.",benelynk
+Gainwell Technologies,Payer Operations,Medicaid systems integrator; no supported ATS/Workday board found via API probe.,"gainwell, gainwelltechnologies"
+Assurance IQ,Payer Operations,Digital insurance brokerage (Prudential); generic assurance slug skipped; no distinct supported ATS.,"assuranceiq, assurance"
+Integrity Marketing,Payer Operations,Large Medicare agency network; no supported ATS board found via API probe.,"integritymarketing, integritymarketinggroup"
+Nice Healthcare,Payer Operations,"greenhouse/nice is NICE Ltd (Actimize/CXone), not Nice Healthcare. No distinct supported ATS board.","nicehealthcare, nice"
+Maximus,Payer Operations,Medicaid enrollment contractor; empty Workable shell skipped. No confirmed Workday tenant.,maximus
+HealthEquity,Payer Operations,HSA/benefits admin; empty Workable shell skipped. Likely Workday or custom portal.,healthequity
+Alight,Payer Operations,Workable/alight matched ALight (wrong company). Alight Solutions careers not on a supported ATS.,"alight, alightsolutions"

@@ -659,13 +659,15 @@ def fetch_workday_job_detail(
 def extract_greenhouse_location(job: dict) -> str:
     """Pull a human-readable location string from a Greenhouse job object."""
     location = job.get("location") or {}
-    return location.get("name", "").strip()
+    if not isinstance(location, dict):
+        return str(location).strip() if location else ""
+    return (location.get("name") or "").strip()
 
 
 def extract_lever_location(job: dict) -> str:
     """Pull a human-readable location string from a Lever posting."""
     categories = job.get("categories") or {}
-    location = categories.get("location", "").strip()
+    location = (categories.get("location") or "").strip()
     if location:
         return location
     all_locations = categories.get("allLocations") or []
@@ -674,7 +676,10 @@ def extract_lever_location(job: dict) -> str:
 
 def extract_ashby_location(job: dict) -> str:
     """Pull a human-readable location string from an Ashby posting."""
-    return job.get("location", "").strip()
+    location = job.get("location")
+    if isinstance(location, dict):
+        return (location.get("name") or location.get("locationName") or "").strip()
+    return (location or "").strip()
 
 
 def extract_workable_location(job: dict) -> str:
