@@ -1,0 +1,254 @@
+[
+  {
+    "display_name": "PetDesk",
+    "category": "Veterinary",
+    "reason": "Careers URL ATS probe failed (lever/petvisor)",
+    "slug_candidates": "petvisor"
+  },
+  {
+    "display_name": "Adit",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "adit, aditdental, adit.com"
+  },
+  {
+    "display_name": "Tab32",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "tab32, tab32inc"
+  },
+  {
+    "display_name": "Denti.AI",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "dentiai, denti-ai, denti.ai, denti"
+  },
+  {
+    "display_name": "Diagnocat",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "diagnocat"
+  },
+  {
+    "display_name": "DentalMonitoring",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "dentalmonitoring, dental-monitoring"
+  },
+  {
+    "display_name": "Solutionreach",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "solutionreach"
+  },
+  {
+    "display_name": "RevenueWell",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "revenuewell"
+  },
+  {
+    "display_name": "Open Dental",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "opendental, open-dental"
+  },
+  {
+    "display_name": "Planet DDS",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "planetdds, planet-dds"
+  },
+  {
+    "display_name": "Pearl",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "hellopearl, pearlai, pearldental"
+  },
+  {
+    "display_name": "Vetspire",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "vetspire"
+  },
+  {
+    "display_name": "Digitail",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "digitail"
+  },
+  {
+    "display_name": "Shepherd",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "shepherdvet, shepherd-vet, shepherdveterinary"
+  },
+  {
+    "display_name": "DaySmart Vet",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "daysmart, daysmartvet, daysmartsoftware, vettersoftware"
+  },
+  {
+    "display_name": "Instinct",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "instinctscience, instinctvet, instinct"
+  },
+  {
+    "display_name": "Vetsource",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "vetsource"
+  },
+  {
+    "display_name": "Antech",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "antech, antechdiagnostics"
+  },
+  {
+    "display_name": "Hippo Manager",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "hippomanager, hippo-manager"
+  },
+  {
+    "display_name": "Provet Cloud",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "provet, provetcloud"
+  },
+  {
+    "display_name": "Dutch",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "dutch, dutchpet, dutch.com"
+  },
+  {
+    "display_name": "Vetster",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "vetster"
+  },
+  {
+    "display_name": "FirstVet",
+    "category": "Veterinary",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "firstvet"
+  },
+  {
+    "display_name": "Healthie",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "healthie, gethealthie, joinhealthie"
+  },
+  {
+    "display_name": "WebPT",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "webpt"
+  },
+  {
+    "display_name": "Phreesia",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "phreesia"
+  },
+  {
+    "display_name": "Iodine Software",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "iodine, iodinesoftware"
+  },
+  {
+    "display_name": "care.ai",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "careai, care-ai, care.ai"
+  },
+  {
+    "display_name": "Pieces",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "pieces, piecestech, piecestechnologies"
+  },
+  {
+    "display_name": "Autonomize AI",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "autonomize, autonomizeai"
+  },
+  {
+    "display_name": "Clipboard Health",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "clipboardhealth, clipboard-health, clipboard"
+  },
+  {
+    "display_name": "ShiftMed",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "shiftmed"
+  },
+  {
+    "display_name": "CareRev",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "carerev"
+  },
+  {
+    "display_name": "TigerConnect",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "tigerconnect, tigertext"
+  },
+  {
+    "display_name": "Kyruus",
+    "category": "Provider Operations",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "kyruus, kyruushealth"
+  },
+  {
+    "display_name": "Glass Health",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "glasshealth, glass-health"
+  },
+  {
+    "display_name": "DeepScribe",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "deepscribe"
+  },
+  {
+    "display_name": "Hippocratic AI",
+    "category": "Clinical AI",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "hippocraticai, hippocratic"
+  },
+  {
+    "display_name": "ModMed",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "modmed, modernizingmedicine"
+  },
+  {
+    "display_name": "DrChrono",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "drchrono"
+  },
+  {
+    "display_name": "MEDITECH",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "meditech"
+  },
+  {
+    "display_name": "Veradigm",
+    "category": "EHR",
+    "reason": "No supported ATS board found via API probe",
+    "slug_candidates": "veradigm, allscripts"
+  }
+]
